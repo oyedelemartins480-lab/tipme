@@ -11,7 +11,7 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "tip-me"
-database_id = "REPLACE_AFTER_d1_create"   # npx wrangler d1 create tip-me
+database_id = "f72decbb-0500-4934-bc7f-cf32609f4794"   # npx wrangler d1 create tip-me
 migrations_dir = "migrations"
 
 [vars]
