@@ -23,7 +23,7 @@ async function signIn() {
     ${me.google ? '<a class="btn btn--block" style="--accent:#1C1917" href="/auth/google">Continue with Google</a>' : ''}
     ${me.devLogin ? '<button class="btn btn--line btn--block" id="dev">Dev sign-in (local only)</button>' : ''}
     ${!me.google && !me.devLogin ? '<div class="notice warn">Sign-in is not configured yet.</div>' : ''}
-    <p class="small muted">By continuing you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy policy</a>.</p></main></div>`;
+    <p class="small muted">By continuing you agree to the <a href="/terms/">Terms</a> and <a href="/privacy/">Privacy policy</a>.</p><p class="small muted">Built by <a href="https://wmars.live" target="_blank" rel="noopener">Martins Oyedele</a></p></main></div>`;
   const d = document.getElementById('dev'); if (d) d.onclick = async () => { await api('/api/dev-login', { method: 'POST' }); boot(); };
 }
 
@@ -87,7 +87,7 @@ function dash() {
   app.innerHTML = `<div class="shell"><header class="topbar"><a href="/" class="brandmark">${logo()} Tip Me</a>
     <div class="row"><a class="btn btn--line btn--sm" href="/${esc(p.handle)}" target="_blank" rel="noopener">View my page</a></div></header>
     <nav class="tabs" aria-label="Sections">${tabs.map(([k, l, i]) => `<button data-tab="${k}" ${S.tab === k ? 'aria-current="page"' : ''}>${i}<span>${k === 'site' ? '<span class="sr">Add to your site</span><span aria-hidden="true">Your site</span>' : l}</span></button>`).join('')}</nav>
-    <main id="view" class="stack gap-4"></main></div>`;
+    <main id="view" class="stack gap-4"></main><p class="small muted" style="text-align:center;margin-top:24px">Built by <a href="https://wmars.live" target="_blank" rel="noopener">Martins Oyedele</a></p></div>`;
   document.querySelectorAll('[data-tab]').forEach((b) => b.onclick = () => { S.tab = b.dataset.tab; S.fresh = false; dash(); });
   ({ tips: tipsView, site: siteView, settings: settingsView })[S.tab]();
 }
