@@ -1,0 +1,21 @@
+{
+  "name": "tipme",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Tip Me: let your readers tip you in naira. Paystack split payments, so the money goes straight to your bank.",
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "db:local": "wrangler d1 migrations apply DB --local",
+    "db:remote": "wrangler d1 migrations apply DB --remote",
+    "deploy": "wrangler deploy",
+    "typecheck": "tsc --noEmit",
+    "mock": "node scripts/mock-paystack.mjs",
+    "test": "node scripts/test.mjs"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261217.1",
+    "typescript": "^7.1.2",
+    "wrangler": "^4.176.0"
+  }
+}

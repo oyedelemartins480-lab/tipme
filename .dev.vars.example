@@ -1,0 +1,12 @@
+SESSION_SECRET=change-me-to-a-long-random-string
+# Lets you sign in locally without Google. NEVER set this in production.
+DEV_LOGIN=1
+# Paystack TEST secret key (sk_test_...). For the offline mock use any value and PAYSTACK_BASE below.
+PAYSTACK_SECRET_KEY=sk_test_xxxxxxxx
+# Point at the local mock (npm run mock) so you can test without internet or a Paystack account:
+# PAYSTACK_BASE=http://localhost:8788
+# Optional: real Google sign-in
+GOOGLE_CLIENT_ID=
+GOOGLE_CLIENT_SECRET=
+# Optional: email alerts for creators (Resend free tier)
+RESEND_API_KEY=
