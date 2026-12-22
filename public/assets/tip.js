@@ -12,7 +12,7 @@ new ResizeObserver(() => send(document.documentElement.scrollHeight)).observe(do
 
 const avatar = () => `<div class="avatar" style="width:72px;height:72px">${cfg.avatar_url ? `<img src="${esc(cfg.avatar_url)}" alt="" referrerpolicy="no-referrer">` : esc(initials(cfg.display_name))}</div>`;
 const head = () => `<div class="stack gap-2 who">${avatar()}<h1>${esc(cfg.display_name)}</h1>${cfg.bio ? `<p class="muted">${esc(cfg.bio)}</p>` : ''}</div>`;
-const foot = () => `<p class="foot">Powered by <a href="/" ${embed ? 'target="_blank" rel="noopener"' : ''}>Tip Me</a> · <button class="btn btn--text" style="min-height:32px;padding:2px 6px;font-size:.8rem;color:inherit" id="rep">Report</button></p>`;
+const foot = () => `<p class="foot">Powered by <a href="/" ${embed ? 'target="_blank" rel="noopener"' : ''}>Tip Me</a> · Built by <a href="https://wmars.live" target="_blank" rel="noopener">Martins Oyedele</a> · <button class="btn btn--text" style="min-height:32px;padding:2px 6px;font-size:.8rem;color:inherit" id="rep">Report</button></p>`;
 const shell = (inner) => { root.innerHTML = `<div class="vis"><main class="tip"><div class="card stack gap-4">${inner}</div>${foot()}</main></div>`; const r = document.getElementById('rep'); if (r) r.onclick = async () => { try { await api('/api/report', { method: 'POST', body: { handle: cfg.handle, reason: 'reported from page' } }); toast('Thanks, we will take a look'); } catch (e) { toast(e.message); } }; };
 
 function total() { const base = (S.amount || 0) * 100 + S.platform * 100; return S.cover ? grossUp(base) : base; }
